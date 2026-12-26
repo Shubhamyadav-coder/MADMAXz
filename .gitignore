@@ -1,0 +1,24 @@
+# Godot 4 cache and local editor state
+.godot/
+*.translation
+
+# Raw archives and staging directories (never commit unverified packs)
+*.zip
+*.rar
+*.7z
+local_assets/
+
+# Build & export outputs
+builds/
+*.exe
+*.pck
+*.console.exe
+
+# OS & editor clutter
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.swp
+.vscode/
