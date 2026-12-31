@@ -1,0 +1,162 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/stage1_telemetry_hud.gd" id="1_hud"]
+
+[node name="Stage1TelemetryHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 490.0
+offset_bottom = 136.0
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeft"]
+layout_mode = 2
+
+[node name="TelemetryLabel" type="Label" parent="Root/TopLeft/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "STAGE 1 — GREYBOX PHYSICS"
+
+[node name="TopRight" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 86.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopRight"]
+layout_mode = 2
+
+[node name="PerfLabel" type="Label" parent="Root/TopRight/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "FPS: -- | Frame: -- ms"
+horizontal_alignment = 2
+
+[node name="BottomLeft" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -104.0
+offset_right = 340.0
+offset_bottom = -24.0
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="Root/BottomLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NitroLabel" type="Label" parent="Root/BottomLeft/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "NITRO: 100%"
+
+[node name="NitroBar" type="ProgressBar" parent="Root/BottomLeft/VBox"]
+custom_minimum_size = Vector2(280, 24)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="BottomRight" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -114.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="Root/BottomRight"]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="Root/BottomRight/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "0 MPH"
+horizontal_alignment = 2
+
+[node name="SubLabel" type="Label" parent="Root/BottomRight/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "0.0 m/s | FWD"
+horizontal_alignment = 2
+
+[node name="ControlsHint" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -42.0
+offset_right = 460.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+text = "[WASD / Arrows] Drive   [Space] Handbrake   [Shift] Nitro   [R] Reset   [M] Reduced Motion   [Esc] Pause"
+horizontal_alignment = 1
+
+[node name="PauseOverlay" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -110.0
+offset_right = 190.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/PauseOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Root/PauseOverlay/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PausedTitle" type="Label" parent="Root/PauseOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PauseOverlay/Margin/VBox"]
+layout_mode = 2
+text = "Resume (Esc)"
+
+[node name="ResetButton" type="Button" parent="Root/PauseOverlay/Margin/VBox"]
+layout_mode = 2
+text = "Reset Vehicle (R)"
