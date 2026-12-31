@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/greybox_arena_builder.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/vehicle_base.tscn" id="2_veh"]
+[ext_resource type="Script" path="res://scripts/vehicle/player_input.gd" id="3_pin"]
+[ext_resource type="Script" path="res://scripts/camera/chase_camera.gd" id="4_cam"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gb"]
+sky_top_color = Color(0.28, 0.48, 0.78, 1)
+sky_horizon_color = Color(0.76, 0.80, 0.84, 1)
+ground_bottom_color = Color(0.24, 0.25, 0.27, 1)
+ground_horizon_color = Color(0.58, 0.60, 0.62, 1)
+
+[sub_resource type="Sky" id="Sky_gb"]
+sky_material = SubResource("ProceduralSkyMaterial_gb")
+
+[sub_resource type="Environment" id="Environment_gb"]
+background_mode = 2
+sky = SubResource("Sky_gb")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[node name="GreyboxArena" type="Node3D"]
+script = ExtResource("1_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gb")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, -0.37471, 0.37471, 0, 0.707107, 0.707107, -0.529919, -0.59966, 0.59966, 0, 35, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 180.0
+
+[node name="PlayerVehicle" parent="." instance=ExtResource("2_veh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 65)
+
+[node name="PlayerInput" type="Node" parent="PlayerVehicle"]
+script = ExtResource("3_pin")
+vehicle_path = NodePath("..")
+
+[node name="TestDummyVehicle" parent="." instance=ExtResource("2_veh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.95, 32)
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+fov = 70.0
+current = true
+script = ExtResource("4_cam")
+target_path = NodePath("../PlayerVehicle")
