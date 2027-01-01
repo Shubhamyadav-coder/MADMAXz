@@ -63,6 +63,8 @@ const DRIVABLE_COLLISION_MASK: int = 1  # Layer 1 (world_drivable) ONLY
 
 # Public control contract written by PlayerInput or AIRacerController
 var control_input: VehicleInput = VehicleInput.new()
+# Optional callback returning a Track-aligned Transform3D when Reset (R) is triggered
+var custom_reset_provider: Callable = Callable()
 
 # Runtime telemetry state
 var current_steer_angle: float = 0.0
@@ -388,7 +390,11 @@ func _record_safe_pose(delta: float) -> void:
 
 
 func perform_reset(override_transform: Transform3D = Transform3D.IDENTITY, use_override: bool = false) -> void:
-	var target: Transform3D = override_transform if use_override else last_safe_transform
+	var target: Transform3D = last_safe_transform
+	if use_override:
+		target = override_transform
+	elif custom_reset_provider.is_valid():
+		target = custom_reset_provider.call(self)
 	var flat_forward: Vector3 = -target.basis.z
 	flat_forward.y = 0.0
 	if flat_forward.length_squared() < 0.01:
