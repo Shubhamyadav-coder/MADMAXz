@@ -1,12 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/greybox_arena.tscn" id="1_arena"]
-[ext_resource type="PackedScene" path="res://scenes/ui/stage1_telemetry_hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/levels/test_circuit.tscn" id="1_circuit"]
 
 [node name="Main" type="Node3D"]
 
-[node name="GreyboxArena" parent="." instance=ExtResource("1_arena")]
-
-[node name="Stage1TelemetryHUD" parent="." instance=ExtResource("2_hud")]
-vehicle_path = NodePath("../GreyboxArena/PlayerVehicle")
-camera_path = NodePath("../GreyboxArena/ChaseCamera")
+[node name="TestCircuit" parent="." instance=ExtResource("1_circuit")]
