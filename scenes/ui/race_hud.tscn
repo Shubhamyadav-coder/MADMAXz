@@ -1,0 +1,310 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/race_hud.gd" id="1_rhud"]
+
+[node name="RaceHUD" type="CanvasLayer"]
+script = ExtResource("1_rhud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 248.0
+offset_bottom = 132.0
+
+[node name="Margin" type="MarginContainer" parent="Root/TopLeft"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeft/Margin"]
+layout_mode = 2
+
+[node name="RankSubLabel" type="Label" parent="Root/TopLeft/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "POS (6TH)"
+
+[node name="RankLabel" type="Label" parent="Root/TopLeft/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "6 / 6"
+
+[node name="TopRight" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 24.0
+offset_right = -28.0
+offset_bottom = 158.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="Root/TopRight"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopRight/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="LapLabel" type="Label" parent="Root/TopRight/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "LAP  1 / 1"
+horizontal_alignment = 2
+
+[node name="CheckpointLabel" type="Label" parent="Root/TopRight/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CP  0 / 9"
+horizontal_alignment = 2
+
+[node name="TimerLabel" type="Label" parent="Root/TopRight/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "00:00.00"
+horizontal_alignment = 2
+
+[node name="PerfLabel" type="Label" parent="Root/TopRight/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "-- FPS | -- ms"
+horizontal_alignment = 2
+
+[node name="BottomLeft" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -114.0
+offset_right = 376.0
+offset_bottom = -28.0
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="Root/BottomLeft"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Root/BottomLeft/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NitroLabel" type="Label" parent="Root/BottomLeft/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "NITRO  100%"
+
+[node name="NitroBar" type="ProgressBar" parent="Root/BottomLeft/Margin/VBox"]
+custom_minimum_size = Vector2(300, 26)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="BottomRight" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -316.0
+offset_top = -124.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="Root/BottomRight"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Root/BottomRight/Margin"]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="Root/BottomRight/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "0 MPH"
+horizontal_alignment = 2
+
+[node name="GearLabel" type="Label" parent="Root/BottomRight/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "DRIVE   |   [R] RESET"
+horizontal_alignment = 2
+
+[node name="CenterBanner" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 135.0
+offset_right = 280.0
+offset_bottom = 350.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="CountdownLabel" type="Label" parent="Root/CenterBanner"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 86
+text = "3"
+horizontal_alignment = 1
+
+[node name="ToastLabel" type="Label" parent="Root/CenterBanner"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "CHECKPOINT 1 / 9"
+horizontal_alignment = 1
+
+[node name="WrongWayLabel" type="Label" parent="Root/CenterBanner"]
+visible = false
+modulate = Color(1, 0.22, 0.18, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "WRONG WAY — TURN AROUND"
+horizontal_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -38.0
+offset_right = 460.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 14
+text = "[WASD/Arrows] Drive   [Space] Handbrake   [Shift] Nitro   [R] Reset   [M] Reduced Motion   [Esc] Pause"
+horizontal_alignment = 1
+
+[node name="PauseOverlay" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -135.0
+offset_right = 220.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/PauseOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="Root/PauseOverlay/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/PauseOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "RACE PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PauseOverlay/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Resume Race (Esc)"
+
+[node name="RestartButton" type="Button" parent="Root/PauseOverlay/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Restart Race"
+
+[node name="ReducedMotionButton" type="Button" parent="Root/PauseOverlay/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Reduced Camera Motion [M]: OFF"
+
+[node name="FinishOverlay" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -220.0
+offset_right = 310.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/FinishOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Root/FinishOverlay/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/FinishOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CANYON RUSH — RACE COMPLETE"
+horizontal_alignment = 1
+
+[node name="FinishRankLabel" type="Label" parent="Root/FinishOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "FINISHED 1ST (1 / 6)"
+horizontal_alignment = 1
+
+[node name="FinishTimeLabel" type="Label" parent="Root/FinishOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "TIME: 00:00.00"
+horizontal_alignment = 1
+
+[node name="LeaderboardLabel" type="Label" parent="Root/FinishOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "1. PLAYER #04  00:45.00"
+
+[node name="RestartRaceButton" type="Button" parent="Root/FinishOverlay/Margin/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Restart Race"
